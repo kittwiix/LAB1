@@ -12,14 +12,17 @@ result = (1 + 2) * 3
 
 
 def example_value():
+    """Показываю пример из задания: (1 + 2) * 3."""
     return (1 + 2) * 3
 
 
 def value_twenty_five():
+    """Считаю выражение, которое даёт 25."""
     return 1 * (2 + 3) * 4 + 5
 
 
 def run():
+    """Печатаю результат."""
     print(example_value())
     print(value_twenty_five())
 

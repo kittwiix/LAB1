@@ -17,6 +17,7 @@ my_favorite_movies = 'Терминатор, Пятый элемент, Ават�
 
 
 def pick_four_titles(line):
+    """Достаю четыре названия срезами строки."""
     first_title = line[0:10]
     last_title = line[42:]
     second_title = line[12:25]
@@ -25,6 +26,7 @@ def pick_four_titles(line):
 
 
 def run():
+    """Печатаю названия фильмов."""
     first_title, last_title, second_title, almost_last_title = pick_four_titles(my_favorite_movies)
     print(first_title)
     print(last_title)

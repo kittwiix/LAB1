@@ -14,6 +14,7 @@ sites = {
 
 
 def fill_distance_table(city_map):
+    """Заполняю словарь расстояний между городами по координатам."""
     table = {}
     city_names = list(city_map.keys())
     for city in city_names:
@@ -36,6 +37,7 @@ def fill_distance_table(city_map):
 
 
 def run():
+    """Печатаю расстояния."""
     filled = fill_distance_table(sites)
     print(filled)
 

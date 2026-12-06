@@ -11,6 +11,7 @@ pi = 3.1415926
 
 
 def circle_square(r, pi_value):
+    """Считаю площадь круга по радиусу."""
     return pi_value * r ** 2
 
 
@@ -23,6 +24,7 @@ point_1 = (23, 34)
 
 
 def point_is_inside(point, r):
+    """Проверяю, лежит ли точка внутри круга."""
     x = point[0]
     y = point[1]
     from_center = (x ** 2 + y ** 2) ** 0.5
@@ -42,6 +44,7 @@ point_2 = (30, 30)
 
 
 def run():
+    """Печатаю площадь и результаты проверки."""
     print(round(circle_square(radius, pi), 4))
     print(point_is_inside(point_1, radius))
     print(point_is_inside(point_2, radius))

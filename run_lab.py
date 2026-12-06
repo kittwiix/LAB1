@@ -20,6 +20,7 @@ TASK_FILES = [
 
 
 def take_module(file_path):
+    """Загружаю модуль задания по имени файла."""
     marker = os.path.splitext(os.path.basename(file_path))[0]
     spec = importlib.util.spec_from_file_location(marker, file_path)
     module = importlib.util.module_from_spec(spec)
@@ -28,6 +29,7 @@ def take_module(file_path):
 
 
 def run():
+    """Запускаю все задания по очереди."""
     here = os.path.dirname(os.path.abspath(__file__))
     workdir = os.path.join(here, 'lab_01')
     index = 1

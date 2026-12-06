@@ -29,6 +29,7 @@ secret_message = [
 
 
 def read_secret(parts):
+    """Расшифровываю фразу срезами по ключу из задания."""
     words = []
     words.append(parts[0][3])
     words.append(parts[1][9:13])
@@ -39,6 +40,7 @@ def read_secret(parts):
 
 
 def run():
+    """Печатаю расшифровку."""
     print(read_secret(secret_message))
 
 

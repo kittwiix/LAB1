@@ -22,6 +22,7 @@ birds = ['rooster', 'ostrich', 'lark']
 
 
 def copy_animals(source):
+    """Делаю копию списка животных."""
     copied = []
     for item in source:
         copied.append(item)
@@ -29,6 +30,7 @@ def copy_animals(source):
 
 
 def place_animals(animals, extra_birds):
+    """Сажаю медведя и птиц, убираю слона."""
     cages = copy_animals(animals)
     cages.insert(1, 'bear')
     for bird in extra_birds:
@@ -38,6 +40,7 @@ def place_animals(animals, extra_birds):
 
 
 def cage_of(animals, who):
+    """Возвращаю номер клетки, где сидит животное."""
     number = 0
     for item in animals:
         number += 1
@@ -46,6 +49,7 @@ def cage_of(animals, who):
 
 
 def run():
+    """Печатаю список и номера клеток."""
     cages = copy_animals(zoo)
 
     cages.insert(1, 'bear')

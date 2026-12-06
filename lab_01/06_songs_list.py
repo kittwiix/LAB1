@@ -41,6 +41,7 @@ violator_songs_dict = {
 
 
 def minutes_from_list(rows, titles):
+    """Складываю время трёх песен из списка."""
     total = 0
     for row in rows:
         if row[0] in titles:
@@ -49,6 +50,7 @@ def minutes_from_list(rows, titles):
 
 
 def minutes_from_dict(table, titles):
+    """Складываю время трёх песен из словаря."""
     total = 0
     for title in titles:
         total += table[title]
@@ -56,6 +58,7 @@ def minutes_from_dict(table, titles):
 
 
 def run():
+    """Печатаю обе суммы."""
     first_sum = minutes_from_list(
         violator_songs_list,
         ['Halo', 'Enjoy the Silence', 'Clean'],

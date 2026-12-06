@@ -19,6 +19,7 @@ meadow = ('клевер', 'одуванчик', 'ромашка', 'клевер'
 
 
 def flower_groups(garden_tuple, meadow_tuple):
+    """Составляю множества цветов по саду и лугу."""
     garden_set = set(garden_tuple)
     meadow_set = set(meadow_tuple)
     every_kind = garden_set.union(meadow_set)
@@ -29,6 +30,7 @@ def flower_groups(garden_tuple, meadow_tuple):
 
 
 def run():
+    """Печатаю группы цветов."""
     garden_set, meadow_set, every_kind, common, only_garden, only_meadow = flower_groups(garden, meadow)
     print(every_kind)
     print(common)

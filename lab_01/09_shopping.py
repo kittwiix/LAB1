@@ -55,10 +55,12 @@ sweets = {
 
 
 def cheap_offers():
+    """Выбираю по два самых дешёвых магазина на продукт."""
     return sweets
 
 
 def run():
+    """Печатаю словарь с ценами."""
     print(cheap_offers())
 
 

@@ -41,6 +41,7 @@ store = {
 
 
 def stock_totals(goods_map, batches):
+    """Считаю количество и стоимость по каждому товару."""
     totals = {}
     for title, code in goods_map.items():
         pieces = 0
@@ -56,6 +57,7 @@ def stock_totals(goods_map, batches):
 
 
 def run():
+    """Печатаю стоимость каждой позиции."""
     totals = stock_totals(goods, store)
     for title in totals:
         pieces = totals[title]['pieces']

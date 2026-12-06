@@ -28,12 +28,14 @@ my_family_height = [
 
 
 def father_height_cm(rows):
+    """Возвращаю рост отца в сантиметрах."""
     for row in rows:
         if row[0] == 'папа':
             return row[1]
 
 
 def family_height_cm(rows):
+    """Считаю общий рост всех членов семьи."""
     total = 0
     for row in rows:
         total += row[1]
@@ -41,6 +43,7 @@ def family_height_cm(rows):
 
 
 def run():
+    """Печатаю рост отца и общий рост."""
     dad = father_height_cm(my_family_height)
     everyone = family_height_cm(my_family_height)
     print(f'Рост отца - {dad} см')
