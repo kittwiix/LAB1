@@ -25,13 +25,17 @@ def pick_four_titles(line):
     return first_title, last_title, second_title, almost_last_title
 
 
+def titles_in_reverse(titles):
+    """Собираю названия в список и возвращаю в обратном порядке."""
+    return list(titles)[::-1]
+
+
 def run():
-    """Печатаю названия фильмов."""
-    first_title, last_title, second_title, almost_last_title = pick_four_titles(my_favorite_movies)
-    print(first_title)
-    print(last_title)
-    print(second_title)
-    print(almost_last_title)
+    """Печатаю названия фильмов и список в обратном порядке."""
+    titles = pick_four_titles(my_favorite_movies)
+    for title in titles:
+        print(title)
+    print('В обратном порядке:', titles_in_reverse(titles))
 
 
 if __name__ == '__main__':

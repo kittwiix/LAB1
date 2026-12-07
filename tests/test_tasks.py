@@ -63,6 +63,9 @@ def test_points_inside_and_outside():
     assert circle.point_is_inside((23, 34), 42) is True
     assert circle.point_is_inside((30, 30), 42) is False
     assert circle.point_is_inside((42, 0), 42) is False
+    assert circle.point_is_inside_hexagon((10, 10)) is True
+    assert circle.point_is_inside_hexagon((30, 30)) is True
+    assert circle.point_is_inside_hexagon((50, 50)) is False
 
 
 def test_example_and_twenty_five():
@@ -78,6 +81,12 @@ def test_movie_slices():
         'Пятый элемент',
         'Чужие',
     )
+    assert movies.titles_in_reverse(titles) == [
+        'Чужие',
+        'Пятый элемент',
+        'Назад в будущее',
+        'Терминатор',
+    ]
 
 
 def test_family_heights():
@@ -96,13 +105,16 @@ def test_zoo_order_and_cages():
         'lion',
         'bear',
         'kangaroo',
+        'tiger',
         'monkey',
         'rooster',
         'ostrich',
         'lark',
     ]
     assert zoo.cage_of(cages, 'lion') == 1
-    assert zoo.cage_of(cages, 'lark') == 7
+    assert zoo.cage_of(cages, 'lark') == 8
+    assert zoo.cage_of(cages, zoo.NEW_ANIMAL) == 4
+    assert cages.index(zoo.NEW_ANIMAL) == 3
 
 
 def test_song_minutes():
@@ -123,18 +135,29 @@ def test_secret_phrase():
 
 
 def test_flower_sets():
-    garden_set, meadow_set, every_kind, common, only_garden, only_meadow = garden.flower_groups(
+    (
+        garden_set, meadow_set, forest_set, every_kind, common,
+        only_garden, only_meadow, only_forest,
+        garden_meadow, garden_forest, meadow_forest,
+    ) = garden.flower_groups(
         garden.garden,
         garden.meadow,
+        garden.forest,
     )
     assert garden_set == set(garden.garden)
     assert meadow_set == set(garden.meadow)
-    assert every_kind == garden_set.union(meadow_set)
-    assert common == garden_set.intersection(meadow_set)
-    assert only_garden == garden_set.difference(meadow_set)
-    assert only_meadow == meadow_set.difference(garden_set)
+    assert forest_set == set(garden.forest)
+    assert every_kind == garden_set | meadow_set | forest_set
+    assert common == garden_set & meadow_set & forest_set
+    assert only_garden == garden_set - meadow_set - forest_set
+    assert only_meadow == meadow_set - garden_set - forest_set
+    assert only_forest == forest_set - garden_set - meadow_set
+    assert garden_meadow == garden_set & meadow_set
+    assert garden_forest == garden_set & forest_set
+    assert meadow_forest == meadow_set & forest_set
     assert 'роза' in only_garden
     assert 'мак' in only_meadow
+    assert 'ландыш' in only_forest
     assert 'ромашка' in common
 
 
